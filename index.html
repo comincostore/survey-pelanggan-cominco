@@ -628,14 +628,14 @@ function selectOverallScore(n) {
   const catCard = document.getElementById('categoryCard');
   const submitArea = document.getElementById('submitArea');
   const detailsArea = document.getElementById('detailsArea');
-  if (n <= 5) {
+  if (n <= 7) {
     alertEl.classList.remove('hidden');
     catCard.classList.remove('hidden');
     submitArea.classList.remove('hidden');
   } else {
     alertEl.classList.add('hidden');
     catCard.classList.add('hidden');
-    state.selectedCats.clear();
+    state.selectedCats.clear(); state.ratings = {}; state.notes = {};
     document.querySelectorAll('.cat-option').forEach(el => el.classList.remove('checked'));
     detailsArea.innerHTML = '';
     submitArea.classList.remove('hidden');
@@ -726,7 +726,7 @@ function setRating(subId, type, val) {
   document.getElementById('respTanggal').value = now.toLocaleDateString('id-ID', opts);
 })();
 // Ganti URL di bawah ini dengan Apps Script Web App URL Anda setelah setup
-const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwD7L1cXwfK70AsOqjFx-EYql-jIdrLfN2u7i7HBFGsel35mmReKmBsVtppEPkNm3zR/exec';
+const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbw-rEqTMNpmzkPpJdeAklkWs7WuTqq69FQYwEi_VMqtZ4Gvlvw8DFRRhP1XFxK_Wx83/exec';
 
 async function submitForm() {
   if (state.overallScore === null) { alert('Mohon pilih skor kepuasan keseluruhan terlebih dahulu.'); return; }
